@@ -3,7 +3,8 @@
 > Written 2026-08-07 against the code as it stands at `b4bd31a`. This is the
 > **flow-level** document: states, transitions, decision points and edge cases.
 > It deliberately does not repeat [[One App Vision]] (the long-range thesis and
-> monetisation), [[Architecture]] (how it is built) or [[Roadmap]] (build order).
+> monetisation), [[Design PRD]] (tokens, components, how every screen looks),
+> [[Architecture]] (how it is built) or [[Roadmap]] (build order).
 > Where a behaviour below is not yet built it is marked **○ Not built**.
 
 ---
@@ -380,5 +381,5 @@ matters — the app is confidently wrong, which is worse than being absent.
 
 ---
 
-Related: [[One App Vision]] · [[Architecture]] · [[Roadmap]] · [[Settings Plan]]
-· [[Actions API]] · [[Development Log]]
+Related: [[Design PRD]] · [[One App Vision]] · [[Architecture]] · [[Roadmap]]
+· [[Settings Plan]] · [[Actions API]] · [[Development Log]]
