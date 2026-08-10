@@ -23,6 +23,9 @@ resolves it.
 - [[PRD]] — the flow-level spec: user jobs, every core flow as a diagram,
   screen states, trust surfaces, and the open decisions that need a product
   call rather than a technical one
+- [[Design PRD]] — the design-level spec: tokens, every component, screen
+  composition and states, motion, accessibility, copy rules, and the Google
+  Stitch prompt for each screen (log at [[Design/decisions]])
 - [[One App Vision]] — the north star: 14 life domains, iOS surfaces, the
   agent layer, competitive position, phased roadmap
 - [[Requirements]] — what the product must do
