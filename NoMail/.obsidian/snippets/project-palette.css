@@ -1,0 +1,30 @@
+/* NoMail palette — generated from ~/.config/iterm-projects.json.
+   Source: lib/core/palette.dart (dark, monochrome-ink accent). Delete this file to undo. */
+.theme-dark {
+  --background-primary: #0A0C12;
+  --background-primary-alt: #101319;
+  --background-secondary: #101319;
+  --background-secondary-alt: #15171B;
+  --background-modifier-border: #15171B;
+  --background-modifier-hover: #15171B;
+  --text-normal: #F2F3F5;
+  --text-muted: #A8ADB8;
+  --text-faint: #767C88;
+  --color-red: #E5707A;
+  --color-green: #79C7A4;
+  --color-yellow: #D9B36C;
+  --color-blue: #7E93C9;
+  --color-purple: #B99BD4;
+  --color-cyan: #79B6C7;
+}
+body {
+  --color-accent: #DCE0E8;
+  --interactive-accent: #DCE0E8;
+  --interactive-accent-hover: #DCE0E8;
+  --text-accent: #DCE0E8;
+  --text-accent-hover: #DCE0E8;
+  --text-on-accent: #0A0C12;
+  --text-selection: color-mix(in srgb, #DCE0E8 30%, transparent);
+}
+.theme-dark .workspace-tab-header.is-active,
+.nav-file-title.is-active { color: #DCE0E8; }

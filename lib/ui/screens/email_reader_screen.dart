@@ -198,7 +198,104 @@ class _EmailReaderScreenState extends State<EmailReaderScreen> {
   ///
   /// Hence the reader: rendering the message is the only route that actually
   /// lands on the right email on iOS.
-  Future<void> _openOutsideAction() => _openOnTheWeb();
+  /// TEMPORARY DIAGNOSTIC — one avenue the note above missed. Delete when
+  /// answered either way.
+  ///
+  /// Everything ruled out so far was the `googlegmail://` *scheme*. This is a
+  /// universal link, a different mechanism entirely, and one host does still
+  /// claim the Gmail app: `gmail.app.goo.gl` publishes an
+  /// `apple-app-site-association` granting `["NOT /_/*", "/*"]` to
+  /// `EQHXZ8M8AV.com.google.Gmail` — verified live 2026-08-07.
+  ///
+  /// It was dismissed earlier for the wrong reason. The host is a Firebase
+  /// Dynamic Links domain and that service shut down in 2025, so curling it
+  /// returns 400/404 — but **universal-link routing never makes a request**.
+  /// iOS matches the URL against the AASA it has already cached and hands it
+  /// to the app. A dead link service says nothing about whether iOS still
+  /// routes the host, and Gmail's own link-handling code may still parse the
+  /// long-form `?link=` payload without a server round trip.
+  ///
+  /// Must be launched with `externalApplication` for iOS to consider universal
+  /// links at all, which is what [openAction] already does.
+  Future<void> _tryGmailUniversalLink(String url) async {
+    await openAction(InsightAction(
+      label: 'Gmail universal link test',
+      uri: Uri.parse(url),
+      kind: ActionKind.openLink,
+    ));
+  }
+
+  Future<void> _openOutsideAction() async {
+    final threadId = _body?.threadId ?? '';
+    final account = splitSourceEmailId(widget.sourceEmailId).account;
+    final email = _body?.accountEmail ?? '';
+
+    // The payload each test asks Gmail to open — the same conversation URL the
+    // Safari button uses, so a success lands exactly where we want.
+    final bySlot = 'https://mail.google.com/mail/u/$account/#all/$threadId';
+    final byAddress = email.isEmpty
+        ? bySlot
+        : 'https://mail.google.com/mail/'
+            '?authuser=${Uri.encodeComponent(email)}#all/$threadId';
+
+    final choice = await showSheet<String>(
+      context: context,
+      builder: (sheetContext) => CupertinoActionSheet(
+        title: const Text('Open this email'),
+        message: const Text(
+          'The Gmail app does still claim one Google host as a universal '
+          'link, which is a different mechanism from the scheme URLs that '
+          'failed. These three try it.\n\n'
+          'A pass opens the Gmail app on this conversation. Tell Claude which.',
+        ),
+        actions: [
+          CupertinoActionSheetAction(
+            onPressed: () => Navigator.pop(sheetContext, 'web'),
+            child: const Text('Open in Safari'),
+          ),
+          if (threadId.isNotEmpty) ...[
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(sheetContext, 'fdl-slot'),
+              child: const Text('Test 1 · Gmail link, account slot'),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(sheetContext, 'fdl-address'),
+              child: const Text('Test 2 · Gmail link, account address'),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(sheetContext, 'passthrough'),
+              child: const Text('Test 3 · Gmail link, path only'),
+            ),
+          ],
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          isDefaultAction: true,
+          onPressed: () => Navigator.pop(sheetContext, null),
+          child: const Text('Cancel'),
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+
+    switch (choice) {
+      case 'web':
+        await _openOnTheWeb();
+      // Firebase's long-link form. `link` is the destination the app should
+      // open; the SDK reads it from the query rather than from the server.
+      case 'fdl-slot':
+        await _tryGmailUniversalLink(
+            'https://gmail.app.goo.gl/?link=${Uri.encodeComponent(bySlot)}');
+      case 'fdl-address':
+        await _tryGmailUniversalLink(
+            'https://gmail.app.goo.gl/?link=${Uri.encodeComponent(byAddress)}');
+      // No Firebase wrapper at all: the claim is `/*`, so iOS should route any
+      // path on this host to Gmail. Worth knowing whether Gmail reads the path
+      // as a mail path when it arrives without a `link` parameter.
+      case 'passthrough':
+        await _tryGmailUniversalLink(
+            'https://gmail.app.goo.gl/mail/u/$account/#all/$threadId');
+    }
+  }
 
   Future<void> _toggleImages() async {
     setState(() => _showImages = !_showImages);

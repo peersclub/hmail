@@ -1,3 +1,6 @@
 {
-  "accentColor": ""
+  "accentColor": "#DCE0E8",
+  "enabledCssSnippets": [
+    "project-palette"
+  ]
 }

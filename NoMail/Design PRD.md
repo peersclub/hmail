@@ -916,7 +916,79 @@ Then section "WHAT THE AI CHANGED", card of rows with plain-language lines:
 Then a 13px secondary footnote: "Scanned 412 emails in 1 min 48 s · $0.018".
 ```
 
-### 11.9 Onboarding, scene 3
+### 11.9 Onboarding — scene 1 of 3
+
+Sent to Stitch 2026-08-10; generated screen recorded in [[Design/decisions]].
+
+```text
+Onboarding screen 1 of 3 for NoMail, an iOS app that reads a Gmail mailbox and
+shows only the things that need doing. Mobile, 390x844, native iOS feel — not a
+web page.
+
+Top bar: on the left a 13px grey line "1 of 3"; on the right a 15px grey text
+button "Skip".
+
+The demonstration, and the biggest element on screen — a tall frosted glass
+card, 22px radius. Its top half shows three structured rows: a 38px grey
+circular icon badge on the left, a 17px title, a 15px grey subtitle, and a
+right-aligned 17px semibold amount:
+  "BESCOM" / "Electricity bill" / "₹2,340", 13px red caption "Due in 2 days"
+  "Netflix" / "Renews at the new price" / "₹749", orange caption "In 2 days"
+  "Blue Dart" / "Out for delivery", grey caption "Tomorrow"
+Then a hairline divider inset 70px from the left, and below it three raw email
+subject lines as plain unstructured 15px text with a tiny grey sender line under
+each, all faded to about 25% opacity to show they were discarded:
+  "Your weekly newsletter is here" / "Stratechery"
+  "50% off everything, ends tonight" / "Myntra"
+  "Re: lunch tomorrow?" / "Anil"
+
+Below the card: a 32px bold headline with tight negative letter-spacing, "Your
+inbox, minus the inbox", then two lines of 16px grey body text: "NoMail sorts
+your mail into things that need doing, and everything else. You only ever see
+the first kind."
+
+Bottom: three page dots, the first filled with the ink accent, then a full-width
+54px ink-filled button, 16px corner radius (NOT a pill), white 17px semibold
+label "Next".
+
+Strict rules: no illustrations, no photos, no gradients except the background
+wash and the card fill. Red and orange appear ONLY as those caption texts.
+Amounts use tabular figures. No marketing copy.
+```
+
+### 11.10 Onboarding — scene 2 of 3
+
+```text
+Onboarding screen 2 of 3. This screen demonstrates that the app finds money the
+user has lost track of.
+
+Top bar: "2 of 3" left, "Skip" right.
+
+A frosted glass card, 22px radius, 20px padding, as the hero:
+  15px grey label "Monthly subscriptions"
+  a very large 44px extra-bold tabular number "₹1,737"
+  13px grey line "across 6 subscriptions · 1 price rise"
+  one thin 8px-tall fully-rounded stacked bar made only of shades of the ink
+    accent at 92%, 64%, 42% and 24% opacity plus one light grey segment
+  a single 12px legend row: "Netflix", "Spotify", "iCloud", "Prime", "Other"
+
+A second card of three rows, hairline dividers inset 70px:
+  "Netflix" / "₹649 → ₹749 monthly" / "+₹100" / grey "Since 2 August"
+  "Spotify" / "₹119 → ₹149 monthly" / "+₹30" / grey "Since 28 July"
+  "iCloud" / "200 GB storage" / "₹219" / grey "Renews 21 Aug"
+
+Below: a 32px bold headline, visibly the largest text after the ₹1,737, "Money
+moves quietly", then two lines of 16px grey body: "NoMail totals what you
+actually pay each month, and tells you when a price goes up without asking."
+
+Bottom: three page dots with the second filled, then a full-width 54px
+ink-filled button, 16px radius, label "Next".
+
+Strict rules: no charts other than that single stacked bar. The bar and legend
+are monochrome ink shades only. Tabular figures. No marketing copy.
+```
+
+### 11.11 Onboarding — scene 3 of 3
 
 ```text
 Full-screen onboarding scene, no tab bar. Centred column.
@@ -937,7 +1009,61 @@ button "Explore with sample data", below that a 12px secondary centred footnote
 "Read-only access. Your insights stay on this device."
 ```
 
-### 11.10 Widget — ○ Not built
+### 11.12 Sign-in
+
+```text
+The sign-in screen — what a returning user sees when they skipped onboarding, so
+it must carry the whole promise on its own. Content weighted to the lower half.
+
+Upper area, left-aligned: a 32px bold headline on two lines, "Your inbox, minus
+the inbox", then a 16px grey subtitle on three lines: "NoMail reads your Gmail
+and shows only the things that need doing — bills, renewals, parcels, meetings —
+each with the tap that finishes it."
+
+Middle: a frosted glass card holding three compact scope rows, hairline dividers
+inset 70px, each a 38px grey icon badge + 17px title + 15px grey subtitle:
+  "Reads your mail" / "Only to find what needs doing"
+  "Never sends or deletes" / "The app has no way to do either"
+  "Stays on this device" / "There is no NoMail account"
+
+Lower block: a full-width 54px ink-filled button, 16px radius, label "Continue
+with Google"; directly below it a full-width 54px frosted glass secondary button
+with a hairline border and ink label "Explore with sample data"; then a centred
+12px grey footnote on two lines "Read-only Gmail access. You can disconnect any
+time in Settings."
+
+Strict rules: no logo lockup, no Google logo, entirely monochrome ink and grey,
+exactly one filled ink button, no feature bragging.
+```
+
+### 11.13 First-sync reveal (money-shot)
+
+```text
+The first-sync reveal — appears once, immediately after the first scan finishes,
+and is the only celebratory moment in the product. No top bar, no back button.
+
+A 13px grey centred line "Scanned 412 emails in 1 min 48 s".
+A 32px bold centred headline "Here's what was hiding in your inbox".
+
+A frosted glass card split into a 2x2 grid of four stats separated by hairlines,
+each a 28px extra-bold tabular number over a 13px grey caption:
+  "44" / "Things that need doing"      "₹1,737" / "Monthly subscriptions"
+  "3" / "Bills due this week"          "2" / "Price rises found"
+
+A second card listing the three most pressing items as rows:
+  "BESCOM" / "Electricity bill" / "₹2,340" / red "Overdue by 2 days"
+  "HDFC Bank" / "Credit card payment" / "₹1,780" / red "Due today"
+  "Netflix" / "Renews at the new price" / "₹749" / orange "In 2 days"
+
+Bottom: a full-width 54px ink-filled button, 16px radius, "See my day", and
+under it a 13px grey centred footnote "Nothing was changed in your mailbox."
+
+Strict rules: no confetti, no illustrations, no badges. Celebration is conveyed
+only by the size of the numbers and the calm of the layout. Red and orange only
+as those caption texts. No exclamation marks.
+```
+
+### 11.14 Widget — ○ Not built
 
 ```text
 Two iOS home-screen widgets on a neutral wallpaper, translucent glass style.
